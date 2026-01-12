@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="蒙城县中医院护士长工作手册 - 护理管理数据系统">
+    <meta name="keywords" content="护士长工作手册,护理管理,中医院,护理数据">
+    <title>蒙城县中医院 - 护士长工作手册 2026</title>
+    
+    <!-- PWA 支持 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff7eb3">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+    
+    <!-- 字体图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 本地回退方案：如果CDN失败则使用本地字体 -->
+    <script>
+        // 检测Font Awesome是否加载成功
+        setTimeout(function() {
+            if (!window.FontAwesome || !document.querySelector('.fa-hospital-alt')) {
+                console.log('Font Awesome CDN failed, using local fallback');
+                // 使用系统字体回退
+                document.querySelectorAll('.fa').forEach(el => {
+                    el.style.fontFamily = 'Arial, sans-serif';
+                });
+            }
+        }, 1000);
+    </script>
+    
+    <style>
+        /* 基础重置和变量定义 */
+        :root {
+            --primary-color: #ff7eb3;
+            --primary-dark: #ff5893;
+            --primary-light: #ffc2dd;
+            --secondary-color: #4a6fa5;
+            --success-color: #6bcd7d;
+            --warning-color: #ffb347;
+            --danger-color: #ff6b6b;
+            --light-bg: #fff9fb;
+            --card-shadow: 0 5px 15px rgba(255, 126, 179, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #ffffff 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        /* 优化B计划：数据模式切换 */
+        body.data-mode-simple {
+            --primary-color: #4a6fa5;
+            --primary-dark: #3a5a8c;
+            --primary-light: #a0b9e0;
+            --light-bg: #f5f7fa;
+        }
+
+        /* 性能优化：减少重绘的元素 */
+        .performance-optimized {
+            will-change: transform, opacity;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 顶部标题和模式切换 */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .mode-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .mode-btn:hover, .mode-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* 数据管理工具栏 */
+        .toolbar {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, var(--danger-color), #ff8a8a);
+            color: white;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            opacity: 0.9;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .data-status {
+            margin-left: auto;
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #666;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            flex: 0 0 260px;
+            background: white;
+            border-radius: 15px;
+            padding: 25px 20px;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .nav-section {
+            margin-bottom: 30px;
+        }
+
+        .nav-section h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fff0f5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-section ul {
+            list-style: none;
+        }
+
+        .nav-section li {
+            margin-bottom: 10px;
+        }
+
+        .nav-section a {
+            color: #555;
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .nav-section a:hover, .nav-section a.active {
+            background: #fff5f7;
+            color: var(--primary-color);
+            border-left: 3px solid var(--primary-color);
+            padding-left: 18px;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            flex: 1;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            min-height: 600px;
+            min-width: 300px;
+        }
+
+        /* 欢迎页面统计卡片 */
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-message h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffeef1 100%);
+            border-radius: 12px;
+            padding: 25px;
+            width: 180px;
+            text-align: center;
+            border: 1px solid #ffebf0;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .stat-card span {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* 数据输入区域 */
+        .data-input-section {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 126, 179, 0.1);
+        }
+
+        /* 数据表格 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .data-table th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .data-table tr:hover {
+            background: #fff9fb;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .sidebar {
+                flex: 1 1 100%;
+                margin-bottom: 20px;
+            }
+            
+            .content-area {
+                flex: 1 1 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header h2 {
+                font-size: 1.4rem;
+            }
+            
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .data-status {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            .mode-toggle {
+                position: relative;
+                top: auto;
+                right: auto;
+                justify-content: center;
+                margin-top: 20px;
+            }
+            
+            .welcome-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* 打印样式 */
+        @media print {
+            .toolbar, .sidebar, .footer, .mode-toggle {
+                display: none !important;
+            }
+            
+            .content-area {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            
+            body {
+                background: white !important;
+            }
+        }
+
+        /* 无障碍支持 */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 跳过导航链接（无障碍功能） -->
+    <a href="#mainContent" class="sr-only">跳转到主要内容</a>
+    
+    <div class="container">
+        <!-- 顶部标题 -->
+        <header class="header">
+            <h1>蒙城县中医院</h1>
+            <h2>护士长工作手册 2026</h2>
+            
+            <!-- 模式切换 -->
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="setDataMode('standard')">
+                    <i class="fas fa-palette"></i> 标准模式
+                </button>
+                <button class="mode-btn" onclick="setDataMode('simple')">
+                    <i class="fas fa-eye"></i> 简洁模式
+                </button>
+                <button class="mode-btn" onclick="toggleOfflineMode()">
+                    <i class="fas fa-wifi"></i> <span id="offlineStatus">离线模式</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 数据管理工具栏 -->
+        <div class="toolbar">
+            <button onclick="exportData()" class="btn btn-primary">
+                <i class="fas fa-download"></i> 导出数据
+            </button>
+            <label for="importFile" class="btn btn-secondary">
+                <i class="fas fa-upload"></i> 导入数据
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+            </label>
+            <button onclick="clearAllData()" class="btn btn-danger">
+                <i class="fas fa-trash-alt"></i> 清空数据
+            </button>
+            <button onclick="printCurrentPage()" class="btn btn-primary">
+                <i class="fas fa-print"></i> 打印
+            </button>
+            <div class="data-status">
+                <span id="lastSaved">数据状态: 未保存</span>
+                <span id="storageStatus" style="display: block; font-size: 0.8em; margin-top: 5px;"></span>
+            </div>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 左侧导航 -->
+            <nav class="sidebar" aria-label="主要导航">
+                <div class="nav-section">
+                    <h3><i class="fas fa-calendar-alt"></i> 月度工作</h3>
+                    <ul id="monthList">
+                        <!-- 月份列表由JavaScript动态生成 -->
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3><i class="fas fa-users"></i> 人员管理</h3>
+                    <ul>
+                        <li><a href="#" onclick="showSection('personnel')" class="active">护理人员一览表</a></li>
+                        <li><a href="#" onclick="showSection('structure')">人员结构</a></li>
+                        <li><a href="#" onclick="showSection('schedule')">排班管理</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3><i class="fas fa-chart-line"></i> 统计报表</h3>
+                    <ul>
+                        <li><a href="#" onclick="showSection('statistics')">工作量统计</a></li>
+                        <li><a href="#" onclick="showSection('quality')">质控达标率</a></li>
+                        <li><a href="#" onclick="showSection('kpi')">KPI指标</a></li>
+                        <li><a href="#" onclick="showSection('annual')">年度总结</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3><i class="fas fa-clipboard-list"></i> 其他记录</h3>
+                    <ul>
+                        <li><a href="#" onclick="showSection('events')">不良事件</a></li>
+                        <li><a href="#" onclick="showSection('meetings')">质量会议</a></li>
+                        <li><a href="#" onclick="showSection('training')">学习记录</a></li>
+                        <li><a href="#" onclick="showSection('equipment')">设备管理</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- 右侧内容区域 -->
+            <main class="content-area" id="mainContent">
+                <!-- 内容由JavaScript动态加载 -->
+                <div class="welcome-message" id="welcomeSection">
+                    <h2><i class="fas fa-heartbeat"></i> 欢迎使用护士长工作手册</h2>
+                    <p>请从左侧选择要查看或编辑的模块，开始记录您的护理管理工作</p>
+                    
+                    <div class="data-input-section">
+                        <h3><i class="fas fa-cog"></i> 系统设置</h3>
+                        <div class="form-group">
+                            <label for="hospitalName">医院/科室名称</label>
+                            <input type="text" id="hospitalName" class="form-control" placeholder="请输入医院或科室名称" value="蒙城县中医院护理部">
+                        </div>
+                        <div class="form-group">
+                            <label for="year">工作年度</label>
+                            <select id="year" class="form-control">
+                                <option value="2026">2026年</option>
+                                <option value="2025">2025年</option>
+                                <option value="2027">2027年</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveSettings()">
+                            <i class="fas fa-save"></i> 保存设置
+                        </button>
+                    </div>
+                    
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-user-nurse"></i>
+                            <h3>护理人员</h3>
+                            <span id="nurseCount">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>月度记录</h3>
+                            <span id="monthRecords">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>质控指标</h3>
+                            <span id="qualityIndicators">14</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-database"></i>
+                            <h3>数据总量</h3>
+                            <span id="dataSize">0 KB</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 优化B计划：数据备份提醒 -->
+                    <div class="backup-reminder" style="margin-top: 40px; padding: 20px; background: #fff9fb; border-radius: 10px; border-left: 4px solid var(--warning-color);">
+                        <h3><i class="fas fa-exclamation-triangle"></i> 数据安全提示</h3>
+                        <p>请定期导出数据备份，避免数据丢失。建议每周备份一次。</p>
+                        <p>最后备份时间: <span id="lastBackup">从未备份</span></p>
+                        <button class="btn btn-primary" onclick="exportData()" style="margin-top: 10px;">
+                            <i class="fas fa-download"></i> 立即备份
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 底部信息 -->
+        <footer class="footer">
+            <p>蒙城县中医院护理部编印 © 2026</p>
+            <p>数据保存在本地浏览器，请定期导出备份 | 版本: <span id="appVersion">1.0.0</span></p>
+            <p id="githubInfo" style="margin-top: 10px; font-size: 0.8em;">
+                <i class="fab fa-github"></i> GitHub部署就绪 | 
+                <span id="connectionStatus">在线</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Service Worker 注册 -->
+    <script>
+        // 注册Service Worker以实现离线功能
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js').then(function(registration) {
+                    console.log('ServiceWorker 注册成功: ', registration.scope);
+                }).catch(function(err) {
+                    console.log('ServiceWorker 注册失败: ', err);
+                });
+            });
+        }
+    </script>
+
+    <script>
+        // 应用配置和状态
+        const AppConfig = {
+            version: '1.0.0',
+            dataKey: 'nurse_manual_data_2026',
+            settingsKey: 'nurse_manual_settings',
+            backupKey: 'nurse_manual_backup'
+        };
+
+        // 数据模式
+        let currentDataMode = 'standard';
+        let isOfflineMode = false;
+        let lastBackupTime = null;
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            updateStats();
+            checkStorage();
+            setupEventListeners();
+            loadSettings();
+            
+            // 检测网络状态
+            window.addEventListener('online', updateConnectionStatus);
+            window.addEventListener('offline', updateConnectionStatus);
+            updateConnectionStatus();
+            
+            // 显示GitHub部署就绪状态
+            document.getElementById('githubInfo').innerHTML += 
+                ` | 更新时间: ${new Date().toLocaleDateString()}`;
+        });
+
+        // 初始化应用
+        function initApp() {
+            console.log('护士长工作手册 v' + AppConfig.version + ' 已初始化');
+            document.getElementById('appVersion').textContent = AppConfig.version;
+            
+            // 生成月份列表
+            generateMonthList();
+            
+            // 加载最后备份时间
+            const backupData = localStorage.getItem(AppConfig.backupKey);
+            if (backupData) {
+                lastBackupTime = JSON.parse(backupData).timestamp;
+                document.getElementById('lastBackup').textContent = 
+                    new Date(lastBackupTime).toLocaleString();
+            }
+        }
+
+        // 生成月份列表
+        function generateMonthList() {
+            const monthList = document.getElementById('monthList');
+            monthList.innerHTML = '';
+            
+            const months = [
+                '一月', '二月', '三月', '四月', '五月', '六月',
+                '七月', '八月', '九月', '十月', '十一月', '十二月'
+            ];
+            
+            const currentYear = document.getElementById('year')?.value || '2026';
+            
+            months.forEach((month, index) => {
+                const monthNum = (index + 1).toString().padStart(2, '0');
+                const monthId = `${currentYear}-${monthNum}`;
+                
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <a href="#" onclick="showMonth('${monthId}')" class="performance-optimized">
+                        <i class="fas fa-calendar-day"></i> ${month} ${currentYear}
+                    </a>
+                `;
+                monthList.appendChild(li);
+            });
+        }
+
+        // 设置数据模式
+        function setDataMode(mode) {
+            currentDataMode = mode;
+            document.body.classList.toggle('data-mode-simple', mode === 'simple');
+            
+            // 更新按钮状态
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // 保存模式设置
+            const settings = getSettings();
+            settings.dataMode = mode;
+            saveSettings(settings);
+            
+            showNotification(`已切换到${mode === 'simple' ? '简洁' : '标准'}模式`);
+        }
+
+        // 切换离线模式
+        function toggleOfflineMode() {
+            isOfflineMode = !isOfflineMode;
+            const statusEl = document.getElementById('offlineStatus');
+            const btn = event.target.closest('.mode-btn');
+            
+            if (isOfflineMode) {
+                statusEl.textContent = '离线模式';
+                btn.classList.add('active');
+                showNotification('已启用离线模式，数据仅保存在本地');
+            } else {
+                statusEl.textContent = '在线模式';
+                btn.classList.remove('active');
+                showNotification('已启用在线模式');
+            }
+        }
+
+        // 显示不同模块
+        function showSection(sectionId) {
+            const contentArea = document.getElementById('contentArea');
+            
+            // 移除欢迎页面
+            document.getElementById('welcomeSection')?.remove();
+            
+            // 更新导航激活状态
+            document.querySelectorAll('.nav-section a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            let content = '';
+            
+            switch(sectionId) {
+                case 'personnel':
+                    content = generatePersonnelSection();
+                    break;
+                case 'statistics':
+                    content = generateStatisticsSection();
+                    break;
+                case 'quality':
+                    content = generateQualitySection();
+                    break;
+                case 'events':
+                    content = generateEventsSection();
+                    break;
+                case 'training':
+                    content = generateTrainingSection();
+                    break;
+                case 'schedule':
+                    content = generateScheduleSection();
+                    break;
+                case 'kpi':
+                    content = generateKPISection();
+                    break;
+                case 'equipment':
+                    content = generateEquipmentSection();
+                    break;
+                default:
+                    content = `
+                        <h2><i class="fas fa-cogs"></i> ${sectionId} 模块</h2>
+                        <p>正在开发中，敬请期待...</p>
+                        <div class="form-group" style="margin-top: 30px;">
+                            <label for="${sectionId}Input">临时记录</label>
+                            <textarea id="${sectionId}Input" class="form-control" rows="5" placeholder="请在此处记录相关数据..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveSectionData('${sectionId}')">
+                            <i class="fas fa-save"></i> 保存记录
+                        </button>
+                    `;
+            }
+            
+            contentArea.innerHTML = content;
+            animateContent();
+        }
+
+        // 生成人员管理模块
+        function generatePersonnelSection() {
+            return `
+                <h2><i class="fas fa-user-nurse"></i> 护理人员一览表</h2>
+                <p>记录和管理护理人员信息</p>
+                
+                <div class="toolbar" style="margin: 20px 0; padding: 15px;">
+                    <button class="btn btn-primary" onclick="addNurse()">
+                        <i class="fas fa-user-plus"></i> 添加人员
+                    </button>
+                    <button class="btn btn-secondary" onclick="importNurses()">
+                        <i class="fas fa-file-import"></i> 批量导入
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="searchNurse" class="form-control" placeholder="搜索护理人员..." onkeyup="searchNurses()">
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>职称</th>
+                            <th>科室</th>
+                            <th>联系电话</th>
+                            <th>在岗状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="nursesTableBody">
+                        <!-- 人员数据由JavaScript动态生成 -->
+                    </tbody>
+                </table>
+                
+                <div id="addNurseForm" style="display: none; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <h3>添加护理人员</h3>
+                    <div class="form-group">
+                        <label for="newNurseName">姓名</label>
+                        <input type="text" id="newNurseName" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="newNurseTitle">职称</label>
+                        <select id="newNurseTitle" class="form-control">
+                            <option value="护士">护士</option>
+                            <option value="护师">护师</option>
+                            <option value="主管护师">主管护师</option>
+                            <option value="副主任护师">副主任护师</option>
+                            <option value="主任护师">主任护师</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newNurseDept">科室</label>
+                        <input type="text" id="newNurseDept" class="form-control" value="护理部">
+                    </div>
+                    <div class="form-group">
+                        <label for="newNursePhone">联系电话</label>
+                        <input type="text" id="newNursePhone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="newNurseStatus">在岗状态</label>
+                        <select id="newNurseStatus" class="form-control">
+                            <option value="在岗">在岗</option>
+                            <option value="休假">休假</option>
+                            <option value="培训">培训</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveNewNurse()">
+                        <i class="fas fa-save"></i> 保存
+                    </button>
+                    <button class="btn btn-secondary" onclick="cancelAddNurse()">
+                        <i class="fas fa-times"></i> 取消
+                    </button>
+                </div>
+            `;
+        }
+
+        // 显示月度数据
+        function showMonth(month) {
+            const contentArea = document.getElementById('contentArea');
+            document.getElementById('welcomeSection')?.remove();
+            
+            const [year, monthNum] = month.split('-');
+            const monthNames = ['一月', '二月', '三月', '四月', '五月', '六月', 
+                              '七月', '八月', '九月', '十月', '十一月', '十二月'];
+            
+            contentArea.innerHTML = `
+                <h2><i class="fas fa-calendar-alt"></i> ${monthNames[parseInt(monthNum)-1]} ${year} 月度工作报告</h2>
+                
+                <div class="data-input-section">
+                    <div class="form-group">
+                        <label for="monthWorkContent">本月工作内容总结</label>
+                        <textarea id="monthWorkContent" class="form-control" rows="8" placeholder="请填写本月工作内容..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="monthQuality">质控情况</label>
+                        <textarea id="monthQuality" class="form-control" rows="4" placeholder="本月质控达标情况..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="monthProblems">存在问题与改进措施</label>
+                        <textarea id="monthProblems" class="form-control" rows="4" placeholder="存在的问题及改进措施..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="monthPlan">下月工作计划</label>
+                        <textarea id="monthPlan" class="form-control" rows="4" placeholder="下月工作计划..."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="saveMonthData('${month}')" style="margin-right: 10px;">
+                        <i class="fas fa-save"></i> 保存本月记录
+                    </button>
+                    <button class="btn btn-secondary" onclick="printMonthReport('${month}')">
+                        <i class="fas fa-print"></i> 打印报告
+                    </button>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <h3><i class="fas fa-chart-bar"></i> 本月数据统计</h3>
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-procedures"></i>
+                            <h3>患者数量</h3>
+                            <input type="number" id="patientCount" class="form-control" style="width: 100px; margin: 0 auto; text-align: center;" value="0">
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-user-nurse"></i>
+                            <h3>护理工时</h3>
+                            <input type="number" id="nursingHours" class="form-control" style="width: 100px; margin: 0 auto; text-align: center;" value="0">
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>质控得分</h3>
+                            <input type="number" id="qualityScore" class="form-control" style="width: 100px; margin: 0 auto; text-align: center;" value="0" min="0" max="100">
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 加载已保存的数据
+            loadMonthData(month);
+            animateContent();
+        }
+
+        // 导出数据
+        function exportData() {
+            try {
+                const allData = {
+                    settings: getSettings(),
+                    nurses: getNursesData(),
+                    months: getMonthsData(),
+                    timestamp: new Date().toISOString(),
+                    version: AppConfig.version
+                };
+                
+                const dataStr = JSON.stringify(allData, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `护士长工作手册备份_${new Date().toLocaleDateString().replace(/\//g, '-')}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                // 更新备份时间
+                lastBackupTime = new Date().toISOString();
+                localStorage.setItem(AppConfig.backupKey, JSON.stringify({
+                    timestamp: lastBackupTime,
+                    data: allData
+                }));
+                
+                document.getElementById('lastBackup').textContent = new Date(lastBackupTime).toLocaleString();
+                showNotification('数据导出成功！', 'success');
+                updateLastSaved();
+            } catch (error) {
+                showNotification('导出失败: ' + error.message, 'error');
+            }
+        }
+
+        // 导入数据
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    if (!importedData.version) {
+                        throw new Error('无效的数据文件格式');
+                    }
+                    
+                    // 确认导入
+                    if (confirm(`确定要导入 ${file.name} 中的数据吗？这将覆盖现有数据。`)) {
+                        // 保存数据
+                        if (importedData.settings) {
+                            localStorage.setItem(AppConfig.settingsKey, JSON.stringify(importedData.settings));
+                        }
+                        
+                        if (importedData.nurses) {
+                            localStorage.setItem('nurses_data', JSON.stringify(importedData.nurses));
+                        }
+                        
+                        if (importedData.months) {
+                            localStorage.setItem('months_data', JSON.stringify(importedData.months));
+                        }
+                        
+                        // 更新备份信息
+                        lastBackupTime = importedData.timestamp || new Date().toISOString();
+                        localStorage.setItem(AppConfig.backupKey, JSON.stringify({
+                            timestamp: lastBackupTime,
+                            data: importedData
+                        }));
+                        
+                        showNotification('数据导入成功！', 'success');
+                        updateStats();
+                        updateLastSaved();
+                        
+                        // 重置文件输入
+                        event.target.value = '';
+                    }
+                } catch (error) {
+                    showNotification('导入失败: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // 清空数据
+        function clearAllData() {
+            if (confirm('⚠️ 确定要清空所有数据吗？此操作不可恢复！\n\n建议先导出备份。')) {
+                if (confirm('再次确认：真的要永久删除所有数据吗？')) {
+                    // 清除所有相关数据
+                    localStorage.removeItem(AppConfig.dataKey);
+                    localStorage.removeItem(AppConfig.settingsKey);
+                    localStorage.removeItem('nurses_data');
+                    localStorage.removeItem('months_data');
+                    
+                    showNotification('所有数据已清空', 'warning');
+                    updateStats();
+                    updateLastSaved();
+                    
+                    // 重置欢迎页面
+                    const contentArea = document.getElementById('contentArea');
+                    contentArea.innerHTML = document.getElementById('welcomeSection').outerHTML;
+                }
+            }
+        }
+
+        // 打印当前页面
+        function printCurrentPage() {
+            window.print();
+        }
+
+        // 更新统计信息
+        function updateStats() {
+            // 从localStorage获取数据
+            const nurses = JSON.parse(localStorage.getItem('nurses_data') || '[]');
+            const months = JSON.parse(localStorage.getItem('months_data') || '{}');
+            
+            // 更新显示
+            document.getElementById('nurseCount').textContent = nurses.length;
+            document.getElementById('monthRecords').textContent = Object.keys(months).length;
+            
+            // 计算数据大小
+            const dataSize = JSON.stringify(localStorage).length;
+            document.getElementById('dataSize').textContent = (dataSize / 1024).toFixed(2) + ' KB';
+            
+            updateLastSaved();
+        }
+
+        // 检查存储状态
+        function checkStorage() {
+            try {
+                const testKey = 'storage_test';
+                localStorage.setItem(testKey, 'test');
+                localStorage.removeItem(testKey);
+                document.getElementById('storageStatus').textContent = '本地存储: 正常';
+                document.getElementById('storageStatus').style.color = 'green';
+            } catch (e) {
+                document.getElementById('storageStatus').textContent = '本地存储: 已满或禁用';
+                document.getElementById('storageStatus').style.color = 'red';
+                showNotification('本地存储异常，部分功能可能受限', 'warning');
+            }
+        }
+
+        // 更新最后保存时间
+        function updateLastSaved() {
+            const now = new Date();
+            document.getElementById('lastSaved').textContent = 
+                `最后更新: ${now.toLocaleTimeString()}`;
+        }
+
+        // 更新网络状态
+        function updateConnectionStatus() {
+            const isOnline = navigator.onLine;
+            const statusEl = document.getElementById('connectionStatus');
+            
+            if (isOnline) {
+                statusEl.textContent = '在线';
+                statusEl.style.color = 'green';
+            } else {
+                statusEl.textContent = '离线';
+                statusEl.style.color = 'red';
+                showNotification('网络连接已断开，正在使用离线模式', 'warning');
+            }
+        }
+
+        // 显示通知
+        function showNotification(message, type = 'info') {
+            // 移除现有的通知
+            const existingNotice = document.querySelector('.notification');
+            if (existingNotice) existingNotice.remove();
+            
+            const notice = document.createElement('div');
+            notice.className = `notification ${type}`;
+            notice.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'error' ? '#ff6b6b' : type === 'success' ? '#6bcd7d' : '#4a6fa5'};
+                color: white;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideIn 0.3s ease-out;
+                max-width: 300px;
+            `;
+            
+            notice.innerHTML = `
+                <i class="fas fa-${type === 'error' ? 'exclamation-circle' : type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notice);
+            
+            // 3秒后自动消失
+            setTimeout(() => {
+                notice.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notice.remove(), 300);
+            }, 3000);
+            
+            // 添加动画关键帧
+            if (!document.querySelector('#notification-animations')) {
+                const style = document.createElement('style');
+                style.id = 'notification-animations';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // 动画效果
+        function animateContent() {
+            const elements = document.querySelectorAll('.content-area > *');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        // 辅助函数
+        function getSettings() {
+            return JSON.parse(localStorage.getItem(AppConfig.settingsKey) || '{}');
+        }
+
+        function saveSettings(settings = null) {
+            if (!settings) {
+                settings = {
+                    hospitalName: document.getElementById('hospitalName').value,
+                    year: document.getElementById('year').value,
+                    dataMode: currentDataMode,
+                    lastUpdated: new Date().toISOString()
+                };
+            }
+            localStorage.setItem(AppConfig.settingsKey, JSON.stringify(settings));
+            showNotification('设置已保存', 'success');
+            updateLastSaved();
+            generateMonthList(); // 重新生成月份列表
+        }
+
+        function loadSettings() {
+            const settings = getSettings();
+            if (settings.hospitalName) {
+                document.getElementById('hospitalName').value = settings.hospitalName;
+            }
+            if (settings.year) {
+                document.getElementById('year').value = settings.year;
+            }
+            if (settings.dataMode) {
+                setDataMode(settings.dataMode);
+            }
+        }
+
+        function getNursesData() {
+            return JSON.parse(localStorage.getItem('nurses_data') || '[]');
+        }
+
+        function getMonthsData() {
+            return JSON.parse(localStorage.getItem('months_data') || '{}');
+        }
+
+        // 初始化事件监听器
+        function setupEventListeners() {
+            // 自动保存设置
+            document.getElementById('hospitalName')?.addEventListener('change', () => saveSettings());
+            document.getElementById('year')?.addEventListener('change', () => saveSettings());
+            
+            // 页面可见性变化时保存数据
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    saveSettings();
+                }
+            });
+            
+            // 防止意外关闭
+            window.addEventListener('beforeunload', function(e) {
+                const settings = getSettings();
+                if (settings.hospitalName && !confirm('数据尚未保存，确定要离开吗？')) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
